@@ -1,0 +1,43 @@
+--- original/Makefile
++++ public/Makefile
+@@ -1,9 +1,9 @@
+ PYTHON ?= python3
+-KISSAT ?= $(CURDIR)/check/bin/kissat
++KISSAT ?= kissat
+ BUILD_DIR ?= build
+ CFLAGS ?= -O2
+ 
+-.PHONY: all check check-review check-domain check-python check-three
++.PHONY: all check sample reproduce lean
+ .DELETE_ON_ERROR:
+ 
+ all: $(BUILD_DIR)/drat-trim
+@@ -12,23 +12,9 @@
+ 	mkdir -p "$(@D)"
+ 	$(CC) $(CPPFLAGS) $(CFLAGS) -std=gnu17 "$<" $(LDFLAGS) -UNDEBUG -o "$@"
+ 
+-check-python:
+-	PYTHONOPTIMIZE= $(PYTHON) -B -c "import sys; sys.exit('checks require Python assertions') if sys.flags.optimize else None"
++check sample reproduce:
++	PYTHONOPTIMIZE= $(PYTHON) -B verify.py "$@" "$(KISSAT)"
+ 
+-check: $(BUILD_DIR)/drat-trim check-python
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/smoke.py "$<" "$(KISSAT)"
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/reduced.py "$<" "$(KISSAT)"
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/review.py "$<" "$(KISSAT)"
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/domain.py "$<"
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/three.py
+-	PYTHONOPTIMIZE= $(PYTHON) -B runbooks/testnext.py
+-
+-check-three: check-python
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/three.py
+-	PYTHONOPTIMIZE= $(PYTHON) -B runbooks/testnext.py
+-
+-check-review: $(BUILD_DIR)/drat-trim check-python
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/review.py "$<" "$(KISSAT)"
+-
+-check-domain: $(BUILD_DIR)/drat-trim check-python
+-	PYTHONOPTIMIZE= $(PYTHON) -B check/domain.py "$<"
++lean:
++	ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean formal/Reduce.lean
++	ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean formal/Pair113.lean

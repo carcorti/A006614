@@ -1,0 +1,24 @@
+# A006614 documentary extremal witness for n = 16.
+# Scientific author: Carlo Corti.
+# Header columns are n, a(n), and witness weight.
+# The next n rows each contain n binary entries.
+# The matrix avoids an all-one block on two rows and four columns.
+# It proves the lower bound; the three-root exclusion proves optimality.
+16 113 112
+0101010101010100
+1001100110011000
+0011001100110010
+1110000111100000
+0100101101001010
+1000011110000110
+0010110100101100
+1111111000000000
+0101010010101010
+1001100001100110
+0011001011001100
+1110000000011110
+0100101010110100
+1000011001111000
+0010110011010011
+1101000100000011
+

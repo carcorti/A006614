@@ -1,0 +1,689 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{Three cases for the order-16 Zarankiewicz threshold in OEIS A006614}
+\author{Carlo Corti\\Independent researcher\\\texttt{carlo.corti@outlook.com}}
+\date{December 2026}
+\hypersetup{pdfauthor={Carlo Corti},pdftitle={Three cases for the order-16 Zarankiewicz threshold in OEIS A006614}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A binary square matrix of order 16 can have 112 ones without four
+common ones in any two rows. We prove that it cannot have 113, giving
+$a(16)=113$ for OEIS A006614. The construction enlarges the point--hyperplane
+incidence matrix of $\mathrm{PG}(3,2)$. For the upper bound we use the
+previously reported maximum 106 for 15 rows and 16 columns,
+which depends on a separate computational exclusion for 14 rows. At weight 113 a
+marked row forces at least ten other rows to meet it in triples.
+Two of the triples share a pair, and a lexicographic argument reduces
+existence to three possible third rows. The computational exclusion
+covers 1085 terminal formulas, with 556 clausal refutations checked
+during the search and 529 contradictions by input unit propagation.
+The final audit checked the recorded digests and native verdicts
+and repeated the unit propagation. It did not replay the clausal proofs.
+The four preceding terms
+$74,82,93,106$ follow by conversion of maxima tabulated by Kay.
+\end{abstract}
+
+\noindent\textbf{2020 Mathematics Subject Classification.} 05C35, 05B05, 68V05.\\
+\textbf{Key words and phrases.} Zarankiewicz problem, binary matrix,
+projective design, satisfiability, clausal proof, OEIS A006614.
+
+\section{The threshold and its rectangular premises}
+
+Write $z(m,n;2,4)$ for the maximum weight (number of ones) of an
+$m\times n$ binary matrix avoiding an all-one submatrix on two distinct
+rows and four distinct columns. The indices need not be consecutive.
+We identify each row with its support. Avoidance means that any two
+rows intersect in at most three columns. Four rows may share two
+columns. In particular we impose no second condition on the transpose.
+
+For $n\ge4$, A006614~\cite{oeis} asks for the least weight $a(n)$
+forcing the forbidden submatrix in a square of order $n$. Deleting
+ones from an avoiding matrix preserves avoidance, so all weights from
+zero through the maximum occur and
+\[
+ a(n)=z(n,n;2,4)+1.
+\]
+
+\begin{theorem}\label{main}
+Assuming the previously reported bound $z(15,16;2,4)\le106$ and the computational
+exclusion in Section~\ref{cert}, we have
+\[
+ z(16,16;2,4)=112,\qquad a(16)=113.
+\]
+\end{theorem}
+
+The OEIS snapshot consulted on 6 December 2026 gave
+$14,21,26,32,41,48,56,67$ at indices 4 through 11.
+Guy~\cite{guy} discusses the $2\times4$ threshold in his Table~3.
+In Kay's
+Table A.3~\cite{kay}, the horizontal coordinate counts rows and the
+vertical coordinate counts columns. The diagonal entries for orders
+5 through 11 are $20,25,31,40,47,55,66$ and reproduce the
+corresponding thresholds after adding one.
+The next four are shown below. The diagonal cell at 16 is blank.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Order $n$ & 12&13&14&15\\
+\midrule
+Maximum in Kay's table &73&81&92&105\\
+Threshold $a(n)$ &74&82&93&106\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The rectangular problems A006618 and A006619 use $n\times(n+1)$
+and $n\times(n+2)$ matrices, respectively, with the same orientation.
+At 15 rows the square threshold and the rectangular maximum
+happen to coincide numerically. The square maximum is 105,
+whereas $z(15,16;2,4)=106$ gives threshold 107 for A006618~\cite{rect}.
+
+\paragraph{Where computation enters the inherited bound.}
+Kay~\cite[p.~37]{kay} reports $z(13,16;2,4)=93$ at horizontal
+coordinate 13 and vertical coordinate 16. Only the upper bound is
+needed. For an avoiding $14\times16$ matrix of weight $W$, summing
+the fourteen row-deletion inequalities gives $13W\le14\cdot93$,
+hence only $W\le100$. If $W=100$, deleting a row of degree $r$
+gives $100-r\le93$, so each row has degree at least seven.
+The two excess ones above fourteen sevens
+give the profiles $(9,7^{13})$ and $(8,8,7^{12})$, where exponents
+denote multiplicities. The A006619 study~\cite{wide} rules out the
+first by a positive-semidefinite projection argument. In the second,
+the degree-eight rows must meet in two or three columns.
+Five normalized SAT cases lead to nine checked refutations.
+Together with the construction there, this gives the rectangular
+maximum 99 and the A006619 threshold 100.
+
+Now every one in a $15\times16$ matrix survives fourteen row deletions.
+For an avoiding matrix of weight $W$ the same argument gives
+\[
+ 14W\le15\,z(14,16;2,4)=15\cdot99=1485,
+ \qquad W\le106.
+\]
+We use this upper bound throughout. The two Zenodo citations identify
+specific versions of the earlier studies. The present computation
+does not repeat their verifications.
+
+\section{An extremal matrix}\label{construction}
+
+Index the nonzero vectors of $\mathbb F_2^4$ by their four-bit integers
+$1,\ldots,15$. For $1\le u,v\le15$ put a one at $(u,v)$ precisely
+when $u\cdot v=0$ over $\mathbb F_2$. This gives the point--hyperplane
+incidence matrix of $\mathrm{PG}(3,2)$, as in the rectangular
+construction~\cite{rect}. A nonzero linear form has a kernel of
+dimension three. Two distinct nonzero forms are independent, with
+common kernel of dimension two. Removing zero gives seven ones per
+row and three common ones per pair.
+
+Append a column whose only one among these rows is at $u=15$.
+Append a row supported on $\{1,2,4,8,15,16\}$. The resulting matrix
+has weight $15\cdot7+1+6=112$.
+
+\begin{center}
+\begin{minipage}{11em}
+\begin{verbatim}
+0101010101010100
+1001100110011000
+0011001100110010
+1110000111100000
+0100101101001010
+1000011110000110
+0010110100101100
+1111111000000000
+0101010010101010
+1001100001100110
+0011001011001100
+1110000000011110
+0100101010110100
+1000011001111000
+0010110011010011
+1101000100000011
+\end{verbatim}
+\end{minipage}
+\end{center}
+
+For a direct check, let $t$ be the number of set bits of $u$.
+Among the four coordinate vectors the last row shares $4-t$ ones
+with row $u$. Column 15 contributes one exactly for even $t$,
+and column 16 contributes one exactly for $t=4$. Thus the intersection
+sizes for $t=1,2,3,4$ are $3,3,1,2$, with multiplicities $4,6,4,1$.
+The original $\binom{15}{2}=105$ pairs still meet in three places.
+Altogether the counts for sizes $1,2,3$ are $4,1,115$.
+
+This construction preceded the exclusion. At that stage, summing
+the sixteen row-deletion inequalities as above gave
+$15W\le16\cdot106$ for the square, leaving precisely 112 and 113
+as candidates for the maximum.
+
+\section{Marking the heavy row}
+
+Assume for the rest of the reduction that an avoiding matrix of
+weight 113 exists. Deleting a row of degree $r$ gives $113-r\le106$.
+Since $113=16\cdot7+1$, one row has degree eight and the other
+fifteen have degree seven. Call the latter rows ordinary and write
+$H$ for the support of the heavy row. With column degrees $c_j$, put
+\[
+ S=\sum_{j\in H}c_j,\qquad P=\sum_{j=1}^{16}\binom{c_j}{2}.
+\]
+
+\begin{lemma}\label{marked}
+We have $48\le S\le53$. The ordinary rows have total deficit
+$\sum_R(3-|R\cap H|)\le5$, and at least ten of them meet $H$ in triples.
+\end{lemma}
+\begin{proof}
+The heavy row contributes eight ones in $H$. Its intersections with
+the ordinary rows therefore sum to $S-8\le15\cdot3=45$, so $S\le53$. Each column contributes
+one to the intersection count of each pair of rows containing it.
+Summing over pairs of ordinary rows in index order gives
+\[
+ P=(S-8)+\sum_{R<R^{\prime}}|R\cap R^{\prime}|\le S-8+3\binom{15}{2}=S+307.
+\]
+For integer $d\ge0$, the differences between $\binom d2$ and the two
+linear expressions $5d-15$ and $8d-36$ are respectively
+$(d-5)(d-6)/2$ and $(d-8)(d-9)/2$. Both are nonnegative.
+Apply the first bound inside $H$ and the second outside it to obtain
+\[
+ P\ge5S-8\cdot15+8(113-S)-8\cdot36=496-3\cdot S.
+\]
+Hence $4\cdot S\ge189$ and $S\ge48$. The deficit is
+$45-(S-8)=53-S\le5$. Each ordinary row missing a triple costs
+at least one unit of this budget.
+\end{proof}
+
+The marking matters for the next step. Using only $P\le3\binom{16}{2}=360$ in
+the same lower estimate gives $S\ge46$, guaranteeing just eight
+triples by the deficit argument. Eight triples supply only 24
+pair occurrences on the 28 pairs of $H$.
+
+\section{Choosing two rows before ordering the matrix}\label{roots}
+
+\begin{proposition}\label{cover}
+Every hypothetical matrix of weight 113 satisfying avoidance can be
+permuted to have first rows
+\[
+ \mathtt{1111111100000000},\qquad \mathtt{1110000011110000},
+\]
+and one of the third rows in Table~\ref{cases}. Ordinary rows are
+lexicographically nonincreasing, as are columns within each block
+of sizes $(3,5,4,4)$ determined by the first two rows.
+\end{proposition}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccc}
+\toprule
+Case & Block counts $(i,a,b,q)$ & Third row\\
+\midrule
+7 & $(2,1,0,4)$ & \texttt{1101000000001111}\\
+8 & $(2,1,1,3)$ & \texttt{1101000010001110}\\
+9 & $(3,0,0,4)$ & \texttt{1110000000001111}\\
+\bottomrule
+\end{tabular}
+\caption{The three retained cases, with their original zero-based
+labels from the ten-case ordering explained below. Within each block the ones come first.}\label{cases}
+\end{table}
+
+\begin{proof}
+Choose ten distinct ordinary row indices as in Lemma~\ref{marked}.
+Their triples in $H$ contain $10\binom32=30$ occurrences of unordered
+pairs. Since $\binom82=28$, two rows $V,W$ share at least two
+columns of $H$. A pair occurs only once within a triple, and repeated
+triples across rows cause no difficulty.
+
+\smallskip\noindent\emph{Fixing the first two rows.}
+Place $H,V$ first and second. Arrange the columns by membership in
+$H\cap V$, $H\setminus V$, $V\setminus H$, and the complement of
+$H\cup V$, in that order. This gives the displayed rows. Among all
+degree-seven words with at most three ones in the first eight positions,
+$V$ is largest, since the first byte is at most \texttt{11100000}
+and equality leaves four ones for the second byte.
+
+This proves in particular that the fixed second row can precede
+every remaining row in the required order.
+
+\smallskip\noindent\emph{Simultaneous ordering.}
+Kay~\cite{kay} takes $1$ before $0$ in lex-minimal form.
+Tan~\cite{tan} uses lexicographic constraints in SAT solving. Here the allowed
+permutations are restricted. Let $\mathcal O$ consist of all matrices
+obtained by permuting rows 3 through 16 and, independently, permuting
+columns within each block. All members have identical first two rows
+because the first two entries of a column are constant within a block.
+Since $H$ is the union of the first two blocks, these permutations
+preserve the multiset of ordinary row deficits.
+Choose $M$ in this finite set maximizing the entire row-major word,
+with $1>0$. It satisfies both order conditions simultaneously.
+An adjacent inversion of rows could be swapped to increase the string.
+For a column inversion, swapping the two columns improves the first
+row in which they differ without changing any earlier row.
+In particular the third row has leading ones in each block, since the
+columns of a block agree above it.
+
+\smallskip\noindent\emph{A comparison matrix.}
+For any prospective third row the four block counts satisfy
+\[
+ i+a+b+q=7,\qquad i+a\le3,\qquad i+b\le3,
+\]
+with each count between zero and its block size. Swap $W$ into third place and then
+move its ones to the front of each block by within-block column
+permutations. The resulting matrix $B$ belongs to $\mathcal O$
+whether or not its later rows are sorted. For this
+choice $i\ge2$ and $i+a=3$. If $i=2$ then $a=1$ and $b=0$ or 1.
+If $i=3$ then $a=b=0$. These give exactly the three words in
+Table~\ref{cases}.
+
+\smallskip\noindent\emph{The third-word cutoff.}
+Write $r_3(A)$ for the third word of $A$, read as an unsigned integer
+with the leftmost bit most significant. Although $M$ may have moved
+$W$ away from third place, we have
+\[
+ r_3(M)\ge r_3(B)\ge (1101000000001111)_2=53263.
+\]
+Indeed, if the first inequality failed, the first difference between
+$B$ and $M$ would occur in row 3 and favor $B$, contradicting
+maximality. The second inequality follows from Table~\ref{cases}.
+This rules out $i<2$ by the first two bits. For $i=2$, the fourth
+bit forces $a\ge1$, so $a=1$, and $i+b\le3$ gives
+$b\in\{0,1\}$. For $i=3$ we again have $a=b=0$.
+Consequently the maximum itself has a listed third word.
+\end{proof}
+
+\paragraph{Historical labels.}
+The following earlier argument explains the numbering. The proof
+above is independent of it. The original reduction used only one
+selected triple $V$. In that
+argument $i=0$ would force all later rows to start with three zeros.
+The first three columns would have degree two, leaving total degree
+107 in the remaining thirteen. Moving one unit from a larger degree
+to a smaller one when they differ by at least two decreases the pair
+cost by $x-y-1>0$ for degrees $x\ge y+2$. Thus even the minimum gives
+$P\ge3+10\binom82+3\binom92=391>360$.
+For $i=1,2,3$ the displayed constraints allow respectively six,
+three and one tuples (choose $a,b$ from $0$ through $3-i$ and
+require $0\le7-i-a-b\le4$). Ordering these ten tuples increasingly
+by word gives the labels $0,\ldots,9$.
+
+The earlier attempts ended without deciding the question. The stronger
+choice of two ordinary rows came during the ten-case computation.
+Its proof uses no partial search results. It allows us to
+decide existence using cases 7 through 9 and omit cases 0 through 6. A single orbit
+could admit several normalized presentations. Neither uniqueness
+nor an individual refutation of every discarded formula is needed.
+
+\section{Encoding the three cases}\label{encode}
+
+Each case is a Boolean satisfiability problem in conjunctive normal
+form (CNF). Cell $(r,j)$ has variable number $16(r-1)+j$ for
+$1\le r,j\le16$. Unit clauses fix the first 48 cells, and the
+encoder substitutes their constants in subsequent constraints.
+All auxiliary variables have numbers above 256.
+
+\paragraph{Cardinalities.}
+For a list of literals the at-most-$k$ constraint uses a sequential
+counter of the type studied by Sinz~\cite{sinz}. First remove constants,
+subtracting the number of true constants from $k$. A negative bound
+gives the empty clause, a bound at least the list length is vacuous,
+and a zero bound forces every remaining literal false.
+Otherwise, for inputs $x_1,\ldots,x_L$, let $s_{t,j}$ signal at least
+$j$ true inputs through position $t$, with $s_{t,0}$ true and
+$s_{t,j}$ false for $j>t$, in particular $s_{0,j}$ false for $j>0$. For $1\le t<L$ and $1\le j\le k$ impose
+\[
+ s_{t-1,j}\Rightarrow s_{t,j},\qquad
+ x_t\land s_{t-1,j-1}\Rightarrow s_{t,j}.
+\]
+For every $t$ through $L$ forbid $x_t\land s_{t-1,k}$.
+Induction forces every reached threshold, so a $(k+1)$st true
+input is impossible. Conversely the actual prefix counts satisfy
+these implications for every admissible list. Unreached thresholds need not force their flags false.
+Only existence of a suitable auxiliary assignment is required.
+
+Apply the bound to a row and the complementary bound to its negations
+to enforce its exact degree. For each row pair, form the sixteen
+columnwise conjunctions and bound their sum by three. Each nontrivial
+conjunction $z=x\land y$ is enforced in both directions by
+$\neg z\lor x$, $\neg z\lor y$, and $z\lor\neg x\lor\neg y$.
+
+\paragraph{Deficit.}
+Row 2 has zero deficit. If row 3 meets $H$ in $h$ places, it
+uses $3-h$ units, leaving $5-(3-h)=h+2$ for the remaining thirteen
+rows. In cases 7 through 9, $h=3$ and both fixed ordinary rows
+have zero deficit.
+For each remaining row, use its first eight cells as inputs and
+compute the first three thresholds by equivalences
+\[
+ T_{t,j}\ \longleftrightarrow\
+ T_{t-1,j}\lor(x_t\land T_{t-1,j-1})
+\]
+with the same constant boundaries. Induction now gives the exact
+threshold bits. Since $|R\cap H|\le3$, the number of false bits
+among $T_{8,1},T_{8,2},T_{8,3}$ equals the row deficit.
+Bound the sum of the $13\cdot3=39$ negated bits by $h+2$,
+which is five here. A row disjoint from $H$ would cost three
+units, so the deficit rule alone does not forbid it.
+
+\paragraph{Order.}
+For adjacent ordinary rows, and adjacent columns within each block,
+compare the later word $x$ with the earlier word $y$.
+Starting with $e_0$ true, impose
+\[
+ e_{t-1}\Rightarrow(\neg x_t\lor y_t),\qquad
+ e_{t-1}\land(x_t=y_t)\Rightarrow e_t
+\]
+where the second implication is needed only before the last position.
+The equal prefix forces its flags, so a first difference with
+$x_t>y_t$ is impossible. Actual prefix equality supplies flags for
+every correctly ordered pair. The clauses propagate equality flags
+in one direction only. For example, after a first difference $0<1$
+the next flag may still be true if the suffix permits it.
+
+Adjacent comparisons imply the full sorted orders by transitivity.
+They need not enforce global maximality in $\mathcal O$. The maximum
+was used to prove existence of a representative satisfying these
+comparisons and the third-row restriction.
+These constructions extend every ordered matrix satisfying the
+constraints to a CNF model. In reverse, projecting a model onto its
+cells gives an avoiding matrix of weight 113. By Proposition~\ref{cover}
+existence is therefore equivalent to satisfiability of at least one
+of the three formulas.
+
+Each root has 8613 variables. The clause counts in case order are
+19559, 19557 and 19562. A prefix of length $d$ adds $d$ units
+without changing the variable count. Small tests compared the
+generic encoder against direct support enumeration on $3\times4$
+matrices for all 15 profiles $(u,v,v)$ with $0\le v\le u\le4$.
+Separate truth-table checks covered short counters, threshold
+equivalences and word comparators. These tests exercise the building
+blocks without establishing correctness of the full translation.
+
+\section{The computational exclusion}\label{cert}
+
+\subsection{Partition and acceptance}
+
+The computation used a Python generator and coordinator, Kissat
+4.0.4~\cite{kissat} for proof-producing SAT solving and a local
+build of DRAT-trim~\cite{drat} for backward proof checking.
+The checker derives from revision \texttt{2e3b2dc0ecf9}, compiled
+with GCC 13.3.0 at \texttt{-O2} in GNU C17 mode with assertions enabled.
+For each root, a binary prefix $p$ of length $d\le208$ fixes cells
+49 through $48+d$ by additional units. Splitting replaces $p$
+by $p0$ and $p1$. The children cover disjoint halves of the parent
+even when one half is inconsistent with the other clauses. A time
+limit never proves unsatisfiability. A node left undecided must
+remain pending or be covered by its children.
+
+For a reported negative result the verifier used two routes.
+\begin{enumerate}
+\item Unit propagation (UP) on the input alone suffices if forced
+literals conflict or a clause becomes empty. Each propagated literal
+is necessary in every model extending the assignments so far.
+This check uses no solver proof steps.
+\item Otherwise the verifier required a nonempty clausal proof,
+checked its format and numeric domain, and submitted it with the
+exact input to the native DRAT checker. The checker verifies
+redundancy of additions needed for the contradiction. The sole local
+checker source change is a guard in the backward mode. If an empty lemma
+is reached before propagation has detected a conflict, the checker
+returns failure before accessing a second literal. This path cannot
+certify a leaf. Acceptance required
+a zero exit code, the backward verification marker, a single
+\texttt{s VERIFIED} status and no flagged error diagnostics.
+\end{enumerate}
+Thus the solver verdict alone could not close a leaf. Each accepted
+leaf records the digests of the generated formula, proof file,
+checker executable and verification log, together with the method
+used. The compact leaf table for cases 7--9 extracts only the case,
+binary prefix, method (D for native DRAT, U for UP), local file
+identifier and formula digest. An identifier alone cannot verify
+a proof. For UP the proof file plays no logical role.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrrr}
+\toprule
+Case & Native DRAT & Input UP & Total & Max.\ depth & Pending\\
+\midrule
+7 &31&32&63&34&0\\
+8 &426&407&833&43&0\\
+9 &99&90&189&54&0\\
+\midrule
+All required &556&529&1085&54&0\\
+\bottomrule
+\end{tabular}
+\caption{Terminal exclusions in the existence cover. Depth counts
+fixed cells beyond the first three rows. The native checker ran during
+the search. At closure the audit checked the recorded digests and
+native verdicts and repeated UP.}\label{leaves}
+\end{table}
+
+\subsection{What was checked}
+
+Read a prefix as a string, preserving leading zeros. For example,
+\texttt{0} has length one and covers the first half of the root.
+For a prefix of binary value $v$ (zero for the empty prefix), the
+corresponding interval of assignments is
+\[
+ [v\,2^{208-d},(v+1)2^{208-d}).
+\]
+The partition check sorted these intervals separately for each root
+and required consecutive endpoints from zero through $2^{208}$.
+A separate check rejected duplicate prefixes and ancestor overlaps,
+then repeatedly chose a deepest current prefix and merged it with
+its sibling. Each merge preserves the union and reduces the number
+of prefixes by one. The three required sets reduced to the empty
+prefix after 62, 832 and 188 merges, respectively. This verifies
+coverage independently of the interval algorithm. Both checks use
+the same terminal records.
+
+The original ten-case computation had accumulated 865 exclusions
+before the stronger representative argument was adopted. The earlier
+records were preserved. Across all ten cases there are 1950 exclusions
+(994 native and 956 by UP). Eighteen prefixes in case 5 and the root
+of case 6 remain pending. These 19 pending nodes lie outside the existence cover.
+The zero-based local file identifiers run from 0 to 864 for the earlier
+exclusions and from 865 to 1949 for the required ones. Table~\ref{leaves} counts only the required
+cases. The exclusion became complete on 13 December 2026,
+during segment 26, where a segment denotes one timed search allocation.
+
+At the start of segment 13, each of cases 7--9 consisted of a single
+pending root. All 1085 exclusions in Table~\ref{leaves} therefore
+belong to segments 13--26 (10--13 December). These fourteen invocations
+processed the cases serially, with one solver or checker process at a time
+on an AMD Ryzen 9 7940HS running Linux Mint 22.3 and Python 3.12.3.
+Their combined elapsed time was about 44423 seconds, with about
+44229 seconds of user plus system CPU time. These totals include
+subdivision, unsuccessful attempts and checks within the invocations.
+They exclude the earlier search, separate preparation and audits
+outside these invocations. The records do not isolate the cost of the native proofs.
+
+The final audit regenerated the CNFs with the production generator, checked the
+recorded digests against the inputs, proof files, checker and logs,
+examined the native verdicts and recomputed the UP contradictions.
+It did not rerun the native refutations. The result relies on the
+translation in Section~\ref{encode}, its implementation, the checking
+software and the integrity of the original execution records.
+Regenerating identical formulas tests consistency with the run and
+cannot detect a systematic error shared with the generator.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Each of the three formulas is unsatisfiable by its complete partition
+and the checked exclusions of Table~\ref{leaves}. The equivalence in
+Section~\ref{encode} excludes weight 113. A heavier avoiding matrix
+would give one of weight 113 by deleting ones. Section~\ref{construction}
+attains 112, so the maximum is 112 and the forcing threshold is 113.
+\end{proof}
+
+\subsection{Scope of reproduction}
+
+One can reproduce the mathematical decision by generating the three
+formulas, using the recorded prefixes or any complete subdivision,
+and checking every terminal contradiction. For a fixed partition, regenerate each formula, check its
+digest and propagate its units. Whenever propagation does not
+contradict the input, obtain a fresh refutation and check it against
+that formula. Proof bytes may vary. A different subdivision
+may produce different leaf counts. Checking the original native
+traces instead requires the original proof files and matching
+formulas. Neither route requires solving the omitted cases.
+
+The auxiliary checks address different questions. Direct row
+intersections verify the displayed construction. A Python enumeration
+independent of the CNF generator examined all $2^{16}$ words.
+It retained words of weight seven with at most three common ones
+with each of the first two rows and leading ones within each block.
+Of these, exactly the three in Table~\ref{cases} have value at least
+53263. The same program enumerated all $56^2$ ordered pairs of
+triples on eight points, including repeats. For each pair it checked
+that the sets of constituent pairs intersect if and only if the
+triples share at least two points.
+
+For manuscript verification we reconstructed
+the bitwise intersection and sibling-merging checks from their recorded
+descriptions and ran them on the original matrix and terminal state.
+A further check rebuilt each leaf by appending units to
+the serialized root and adjusting its clause count. All 1085
+formula digests matched. A separate unit propagator that inspects
+the remaining literals of each affected clause reproduced all 529
+contradictions. The other 556 inputs did not close by propagation.
+This check shares the root generator and the terminal data, and
+does not check the native proofs.
+
+Our Lean 4.36.0 standard-library checks cover the two linear
+bounds for degrees 0 through 16, the implication from the two
+bounds on $P$ to $S\ge48$, the implication from at least 40 marked
+incidences to at least ten triples among fifteen ordinary rows, the abstract counting argument
+for ten lists of three distinct pair labels drawn from 28 labels,
+and the finite tuple and third-word cutoff tests in Proposition~\ref{cover}.
+The recorded axiom dependencies are confined to \texttt{propext},
+\texttt{Quot.sound} and \texttt{Classical.choice}. The passage from
+matrices to counts and pair labels, the permutation argument, the CNF
+translation and the computational exclusions lie outside those formal
+proofs.
+
+\section{Conclusion}
+
+The four thresholds recovered from Kay and the determination
+$a(16)=113$ give a contiguous local table of A006614 for orders 4 through 16.
+The decisive use of the heavy row is to count its intersections
+twice for different purposes. Their total sharpens the column-pair
+bound, and the resulting triples force a repeated pair that survives
+as a lower bound on the third word. This explains why three completed
+cases suffice despite unfinished branches of the earlier partition.
+We draw no conclusion for order 17.
+
+\section*{Data availability}
+The sequence table, matrix, generator, verification sources, formal
+proofs and terminal records are held locally. The repository and
+archive in~\cite{project} are intended publication locations.
+The archive identifier is provisional. The original proof traces
+and logs are retained locally in compressed form for historical
+verification. Audit of those particular native checks requires access to the
+author's original traces. Fresh proof generation requires a solver and the formulas.
+The resulting proofs can be checked without the historical archive. No public deposit of the traces is claimed.
+
+\section*{AI use disclosure}
+\noindent\textbf{Mathematical analysis.}
+Large language models assisted with research and drafting for
+A006614. OpenAI Codex assisted with the literature comparison, the marked
+intersection bound, the choice of two triples, and the formal and
+finite checks of the reduction. The double counts and permutations
+are justified in the proofs above. The finite checks address their
+specific numerical consequences.
+
+\noindent\textbf{Algorithm and code.}
+Codex assisted in developing the encoder, planning validation and
+checking coverage and proof records. AI-assisted code reviews examined
+the mathematical restrictions, solver and checker interfaces and
+preservation of completed work. The software reports identified
+OpenAI assistants (including ChatGPT), Claude, Gemini, GLM, Grok,
+Meta AI, MiniMax and Qwen. Suggestions informed tests of checker
+verdicts and unfinished branches. Tool identities are self-reported.
+
+\noindent\textbf{Manuscript.}
+Codex assisted in drafting the article and comparing its claims with
+the primary sources and local artifacts. Separate manuscript feedback
+from OpenAI assistants (including ChatGPT), Claude, Gemini, GLM
+(also through Mistral Vibe), Grok, Meta AI, MiniMax and Qwen
+informed the exposition and checks.
+Several families also reviewed software. We credit no manuscript
+review with replaying the complete native proof set. The evidence consists of the
+written arguments, matrix, computational records and verification
+results. It does not depend on conversational assertions.
+Carlo Corti takes full scientific responsibility for the mathematical
+statements, algorithm, implementation, numerical results, validation
+boundaries and conclusions.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{A006614, A variant of Zarankiewicz's problem},
+The On-Line Encyclopedia of Integer Sequences. Contributor N.~J.~A. Sloane.
+Name updated by M. Alekseyev at the suggestion of S.~A. Irvine,
+2 February 2024. Local snapshot consulted 6 December 2026,
+online entry checked 13 December 2026.
+\url{https://oeis.org/A006614}.
+
+\bibitem{guy}
+R.~K. Guy, \emph{A many-facetted problem of Zarankiewicz},
+in The Many Facets of Graph Theory, Lecture Notes in Mathematics
+\textbf{110}, Springer, 1969, 129--148.
+\url{https://doi.org/10.1007/BFb0060112}.
+
+\bibitem{kay}
+A. Kay, \emph{Efficient algorithms for the Zarankiewicz problem},
+Birmingham City University, 19 April 2016, Definitions 1.2--1.3
+and Table A.3, p.~37.
+\url{https://andrewkay.name/maths/Efficient_algorithms_for_the_Zarankiewicz_problem.pdf#page=37}.
+
+\bibitem{rect}
+C. Corti, \emph{Zarankiewicz's problem for $n\times(n+1)$ matrices.
+The $2\times4$ threshold and five additional terms of OEIS A006618},
+in \emph{A006618 Zarankiewicz thresholds and verification},
+version 1.0.1, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24898178}.
+
+\bibitem{wide}
+C. Corti, \emph{The order-14 Zarankiewicz threshold in OEIS A006619},
+Sections~4--6, in \emph{A006619 Zarankiewicz thresholds:
+generators and certificates}, version 1.0.1, Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.24891975}.
+
+\bibitem{tan}
+J. Tan, \emph{An attack on Zarankiewicz's problem through SAT solving},
+arXiv:2203.02283v2, 19 April 2022, Section~3.3.
+\url{https://arxiv.org/abs/2203.02283v2}.
+Preprint DOI \url{https://doi.org/10.48550/arXiv.2203.02283}.
+
+\bibitem{sinz}
+C. Sinz, \emph{Towards an optimal CNF encoding of Boolean cardinality
+constraints}, CP 2005, Lecture Notes in Computer Science \textbf{3709},
+Springer, 2005, 827--831.
+\url{https://doi.org/10.1007/11564751_73}.
+
+\bibitem{kissat}
+\emph{Kissat}, software release 4.0.4, Linux amd64 executable.
+\url{https://github.com/arminbiere/kissat/releases/tag/rel-4.0.4}.
+
+\bibitem{drat}
+N. Wetzler, M.~J.~H. Heule and W.~A. Hunt, Jr.,
+\emph{DRAT-trim: Efficient checking and trimming using expressive clausal
+proofs}, SAT 2014, Lecture Notes in Computer Science \textbf{8561},
+Springer, 2014, 422--429.
+\url{https://doi.org/10.1007/978-3-319-09284-3_31}.
+Upstream software, revision \texttt{2e3b2dc0ecf9},
+\url{https://github.com/marijnheule/drat-trim}.
+
+\bibitem{project}
+C. Corti, \emph{Three cases for the order-16 Zarankiewicz threshold in OEIS A006614},
+GitHub repository and Zenodo archive, 2026.
+\url{https://github.com/carcorti/A006614},
+\url{https://doi.org/10.5281/zenodo.xxxxxxxx}.
+\end{thebibliography}
+\end{document}

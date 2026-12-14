@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying article when using these computations."
+type: software
+title: "A006614, the order-16 Zarankiewicz threshold and its verification"
+authors:
+  - given-names: Carlo
+    family-names: Corti
+    email: carlo.corti@outlook.com
+abstract: "A binary matrix, reduced SAT generator, terminal partitions and proof checks for the threshold forcing an all-one block on two rows and four columns."
+repository-code: "https://github.com/carcorti/A006614"
+license: MIT
+version: "1.0"
+date-released: 2026-12-13
+doi: 10.5281/zenodo.xxxxxxxx
+url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+keywords:
+  - Zarankiewicz problem
+  - OEIS A006614
+  - SAT certificates
+preferred-citation:
+  type: article
+  title: "Three cases for the order-16 Zarankiewicz threshold in OEIS A006614"
+  authors:
+    - given-names: Carlo
+      family-names: Corti
+      email: carlo.corti@outlook.com
+  year: 2026
+  doi: 10.5281/zenodo.xxxxxxxx
+  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
