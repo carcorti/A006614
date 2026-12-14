@@ -7,7 +7,7 @@ all-one block on **two distinct rows and four distinct columns** of a
 binary square. Row pairs in an avoiding matrix intersect in at most three
 positions. There is no additional transpose constraint.
 
-The [article](paper/A006614_v3.tex) gives a matrix of weight 112.
+The [article (PDF)](paper/A006614.pdf) gives a matrix of weight 112.
 Using the inherited rectangular bound `z(15,16;2,4) <= 106` and the
 computational exclusion of weight 113, the maximum is 112 and the
 forcing threshold is **a(16) = 113**. See the article for the derivation
@@ -120,16 +120,23 @@ With elan and the installed Lean 4.36.0 toolchain, run `make lean`.
 The two standalone Std sources in `formal/` report axiom dependencies
 for selected counting lemmas and cutoff tests. The matrix reduction,
 CNF translation and SAT exclusions remain outside the formal proofs.
-The article is a self-contained LaTeX source with inline bibliography.
-For a source check with TeX Live, run the following twice in the same
-temporary directory as shown.
+The [LaTeX source](paper/A006614.tex) includes the bibliography.
+To rebuild the PDF with TeX Live outside the checkout, run
 
 ```sh
 out=$(mktemp -d)
 for pass in 1 2; do
-  pdflatex -draftmode -interaction=nonstopmode -halt-on-error -output-directory="$out" paper/A006614_v3.tex || exit 1
+  pdflatex -interaction=nonstopmode -halt-on-error -output-directory="$out" paper/A006614.tex || exit 1
 done
+printf '%s\n' "$out/A006614.pdf"
 ```
 
-See `LICENSE` and `CITATION.cff`. Version 1.0 and 13 December 2026 are
-provisional metadata. The Zenodo DOI is a placeholder pending deposit.
+## Citation and license
+
+[Release v1.0.1](https://github.com/carcorti/A006614/releases/tag/v1.0.1)
+includes the article in PDF and LaTeX formats. The
+[Zenodo series DOI](https://doi.org/10.5281/zenodo.25194652) identifies
+the collection across releases. See [CITATION.cff](CITATION.cff) for
+the preferred citation and [LICENSE](LICENSE) for the MIT license.
+The included `.gitignore` covers local build products. Keep the checkout
+clean for verification, including files ignored by Git.

@@ -39,7 +39,7 @@ def data():
     hist = Counter((a & b).bit_count() for a, b in combinations(words, 2))
     assert hist == {1:4, 2:1, 3:115}
     matrix = "\n".join(rows) + "\n"
-    assert matrix in Path("paper/A006614_v3.tex").read_text()
+    assert matrix in Path("paper/A006614.tex").read_text()
     a = Path("data/a006614.txt").read_bytes()
     header = """# A006614 documentary extremal witness for n = 16.
 # Scientific author: Carlo Corti.

@@ -9,10 +9,10 @@ authors:
 abstract: "A binary matrix, reduced SAT generator, terminal partitions and proof checks for the threshold forcing an all-one block on two rows and four columns."
 repository-code: "https://github.com/carcorti/A006614"
 license: MIT
-version: "1.0"
-date-released: 2026-12-13
-doi: 10.5281/zenodo.xxxxxxxx
-url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+version: "1.0.1"
+date-released: 2026-12-14
+doi: 10.5281/zenodo.25194652
+url: "https://doi.org/10.5281/zenodo.25194652"
 keywords:
   - Zarankiewicz problem
   - OEIS A006614
@@ -25,5 +25,5 @@ preferred-citation:
       family-names: Corti
       email: carlo.corti@outlook.com
   year: 2026
-  doi: 10.5281/zenodo.xxxxxxxx
-  url: "https://doi.org/10.5281/zenodo.xxxxxxxx"
+  doi: 10.5281/zenodo.25194652
+  url: "https://doi.org/10.5281/zenodo.25194652"

@@ -1,0 +1,9 @@
+# Local Python and LaTeX build products
+/.venv/
+__pycache__/
+*.py[cod]
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz
+/build/
